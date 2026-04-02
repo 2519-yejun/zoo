@@ -1,0 +1,74 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #1c2833; /* 어두운 테크 랩 배경색 */
+}
+
+.game-container {
+    text-align: center;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #2ecc71; /* 밝은 녹색/파란색 엑센트 */
+}
+
+#game-board {
+    width: 400px;
+    height: 400px;
+    background-color: #f0f0f0; /* 밝은 회색 배경 */
+    border: 3px solid #3498db; /* 미래적인 파란색 엑센트 */
+    border-radius: 10px;
+    position: relative; /* 자식 요소의 절대 좌표 기준점 */
+    overflow: hidden; /* 영역 밖으로 나가는 타겟 숨김 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#start-btn {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+
+#start-btn:hover {
+    background-color: #388e3c;
+}
+
+/* 등장하는 타겟의 스타일 */
+.target-face {
+    position: absolute;
+    width: 100px; /* 타겟 크기 100px */
+    height: 100px;
+    border-radius: 50%;
+    cursor: pointer;
+    user-select: none; /* 드래그 방지 */
+    transition: transform 0.1s ease-out;
+    background-size: cover; /* 이미지가 원 안에 꽉 차게 설정 */
+    background-position: center; /* 이미지 중앙 정렬 */
+    border: 3px solid #fcfcfc; /* 밝은 테두리 */
+    box-shadow: 0 0 10px #3498db; /* 미래적인 파란색 엑센트 glowing 효과 */
+}
+
+.target-face:active {
+    transform: scale(0.7); /* 클릭 시 눌리는 효과 */
+}
